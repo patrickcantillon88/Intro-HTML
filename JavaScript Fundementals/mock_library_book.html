@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Campus Library Catalog</title>
+
+  <!-- 🖌️ Simple CSS for Layout -->
+  <style>
+	.book {
+	  border: 1px solid #ccc;
+	  margin-bottom: 1em;
+	  padding: 1em;
+	  font-family: 'Segoe UI', sans-serif;
+	}
+	#searchBar {
+	  margin-bottom: 2em;
+	}
+	.genre {
+	  font-weight: bold;
+	  color: #0055aa;
+	}
+	.borrowBtn {
+	  background-color: #28a745;
+	  color: white;
+	  padding: 0.5em;
+	  border: none;
+	  cursor: pointer;
+	}
+  </style>
+</head>
+
+<body>
+  <!-- 🔍 Search Field -->
+  <input type="text" id="searchBar" placeholder="Search by title or author..." />
+
+  <!-- 📘 Book Listings -->
+  <div id="libraryCatalog">
+	<div class="book" id="book1">
+	  <div class="genre">Computer Science</div>
+	  <h2 class="title">Eloquent JavaScript</h2>
+	  <p class="author">Marijn Haverbeke</p>
+	  <button class="borrowBtn" onclick="borrowBook('Eloquent JavaScript')">Borrow</button>
+	</div>
+
+	<div class="book" id="book2">
+	  <div class="genre">Psychology</div>
+	  <h2 class="title">Thinking, Fast and Slow</h2>
+	  <p class="author">Daniel Kahneman</p>
+	  <button class="borrowBtn" onclick="borrowBook('Thinking, Fast and Slow')">Borrow</button>
+	</div>
+
+	<div class="book" id="book3">
+	  <div class="genre">Education</div>
+	  <h2 class="title">The Skillful Teacher</h2>
+	  <p class="author">Stephen D. Brookfield</p>
+	  <button class="borrowBtn" onclick="borrowBook('The Skillful Teacher')">Borrow</button>
+	</div>
+  </div>
+
+  <!-- 🧠 Simple DOM Interaction -->
+  <script>
+	function borrowBook(title) {
+	  alert(`You've borrowed "${title}". Please return in 14 days.`);
+	}
+  </script>
+</body>
+</html>

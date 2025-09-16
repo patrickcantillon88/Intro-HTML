@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>School JS Methods Analogy</title>
+</head>
+<body>
+  <h1>School Student Tracker</h1>
+  <button onclick="listAllStudents()">List All Students (.map)</button>
+  <button onclick="filterYear5()">Show Year 5 Only (.filter)</button>
+  <button onclick="calculateTotalScores()">Total Scores (.reduce)</button>
+  <button onclick="findStudentById()">Find Student by ID (.find)</button>
+
+  <div id="output"></div>
+
+  <script>
+	const students = [
+	  { id: 101, name: "Emma", year: 6, score: 87 },
+	  { id: 102, name: "Liam", year: 5, score: 92 },
+	  { id: 103, name: "Ava", year: 5, score: 76 },
+	  { id: 104, name: "Noah", year: 6, score: 89 },
+	  { id: 105, name: "Olivia", year: 4, score: 95 }
+	];
+
+	function listAllStudents() {
+	  const summary = students
+		.map(s => `${s.name} is in Year ${s.year}`)
+		.join('<br>');
+	  document.getElementById("output").innerHTML = summary;
+	}
+
+	function filterYear5() {
+	  const year5 = students
+		.filter(s => s.year === 5)
+		.map(s => `${s.name} (Year ${s.year})`)
+		.join('<br>');
+	  document.getElementById("output").innerHTML = year5;
+	}
+
+	function calculateTotalScores() {
+	  const total = students.reduce((sum, s) => sum + s.score, 0);
+	  document.getElementById("output").innerHTML = `Total Score of All Students: ${total}`;
+	}
+
+	function findStudentById() {
+	  const id = parseInt(prompt("Enter Student ID to find:"));
+	  const student = students.find(s => s.id === id);
+	  document.getElementById("output").innerHTML = student
+		? `Found: ${student.name} (Year ${student.year}) - Score: ${student.score}`
+		: "Student not found.";
+	}
+  </script>
+</body>
+</html>

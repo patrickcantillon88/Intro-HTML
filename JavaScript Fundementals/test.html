@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Prototype Inheritance</title>
+  <style>
+	body {
+	  font-family: Arial, sans-serif;
+	  padding: 2rem;
+	  background-color: #f7f7f7;
+	}
+	h1 {
+	  color: #333;
+	}
+	pre {
+	  background: #eee;
+	  padding: 1rem;
+	  border-left: 4px solid #88f;
+	  overflow-x: auto;
+	}
+  </style>
+</head>
+<body>
+  <h1>Prototype Inheritance Demo</h1>
+
+  <p>Open your browser console to view the output.</p>
+
+  <script>
+	// Constructor function
+	function Car(make, model, year) {
+	  this.make = make;
+	  this.model = model;
+	  this.year = year;
+	}
+
+	// Add method to prototype
+	Car.prototype.describe = function() {
+	  return `${this.make} ${this.model} (${this.year})`;
+	};
+
+	// Create 2 car objects
+	const car1 = new Car("Toyota", "Corolla", 2020);
+	const car2 = new Car("Ford", "Mustang", 2021);
+
+	// Log original method
+	console.log("Original:", car1.describe());
+	console.log("Original:", car2.describe());
+
+	// Modify prototype method (change affects all)
+	Car.prototype.describe = function() {
+	  return `UPDATED: ${this.make} ${this.model} - ${this.year}`;
+	};
+
+	// Both objects inherit the updated method
+	console.log("After Prototype Update:", car1.describe());
+	console.log("After Prototype Update:", car2.describe());
+
+	// Override method for one object
+	car1.describe = function() {
+	  return `CUSTOM: ${this.make} (${this.year})`;
+	};
+
+	// Now car1 uses custom, car2 still uses prototype
+	console.log("After Override:", car1.describe());
+	console.log("Still Inherited:", car2.describe());
+  </script>
+</body>
+</html>

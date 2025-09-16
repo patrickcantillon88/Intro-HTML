@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>School DOM Lab</title>
+  <style>
+	body { font-family: 'Segoe UI', sans-serif; background: #eef2f5; padding: 20px; }
+	.concept-label { background: #ffe066; padding: 5px; font-weight: bold; border-left: 4px solid #f59f00; margin: 20px 0 10px; }
+	.card { background: #fff; padding: 15px; margin: 10px 0; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+	.highlight { background: #cce5ff; }
+	.badge { font-size: 18px; color: gold; margin-left: 5px; }
+	.table { width: 100%; border-collapse: collapse; }
+	.table th, .table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+
+  <h1>🏫 Interactive School Dashboard</h1>
+
+  <!-- 🔹 Concept 1 & 8: Accessing Elements + Form Simulation -->
+  <div class="concept-label">🔹 Concept 1 & Login Simulation (Forms)</div>
+  <input type="text" id="login-input" placeholder="Enter your name">
+  <button onclick="login()">🔐 Login</button>
+  <div id="login-status" class="card"></div>
+
+  <!-- 🔹 Concept 3 & 6: Creating + Attributes for Achievements -->
+  <div class="concept-label">🔹 Concept 3 & 6: Create Cards + Badge Attributes</div>
+  <div id="students-section"></div>
+
+  <!-- 🔹 Concept 4: Changing Content Dynamically -->
+  <div class="concept-label">🔹 Concept 4: Dynamic Announcement</div>
+  <div id="announcement" class="card">📋 Announcement: Today is math quiz day.</div>
+  <button onclick="updateAnnouncement()">📢 Update Announcement</button>
+
+  <!-- 🔹 Concept 9: Quiz Input + Scoring -->
+  <div class="concept-label">🔹 Concept 9: Quiz Interaction</div>
+  <label>💬 What is 5 + 3?</label><br>
+  <input type="number" id="quiz-input">
+  <button onclick="submitQuiz()">✅ Submit Quiz</button>
+  <div id="quiz-feedback" class="card"></div>
+
+  <!-- 🔹 Concept 10: Score Table + Sorting -->
+  <div class="concept-label">🔹 Concept 10: Sortable Score Table</div>
+  <button onclick="sortScores()">↕️ Sort by Score</button>
+  <table class="table" id="score-table">
+	<thead><tr><th>Name</th><th>Score</th></tr></thead>
+	<tbody></tbody>
+  </table>
+
+  <script>
+	// 🧠 Mock student database
+	const students = [
+	  { id: 'emma', name: 'Emma Nguyen', score: 88, badge: '🏅' },
+	  { id: 'liam', name: 'Liam Tran', score: 95, badge: '🥇' },
+	  { id: 'ava', name: 'Ava Le', score: 76, badge: '🎖️' },
+	  { id: 'noah', name: 'Noah Do', score: 82, badge: '' }
+	];
+
+	// 🔐 Login Simulation
+	function login() {
+	  const input = document.getElementById('login-input').value;
+	  const status = document.getElementById('login-status');
+	  if (input) {
+		status.innerHTML = `👋 Welcome, ${input}!`;
+	  } else {
+		status.innerHTML = `⚠️ Please enter a name.`;
+	  }
+	}
+
+	// 🧾 Create Student Cards with Badges
+	function showStudents() {
+	  const section = document.getElementById('students-section');
+	  section.innerHTML = '';
+	  students.forEach(s => {
+		const card = document.createElement('div');
+		card.className = 'card';
+		card.innerHTML = `<strong>${s.name}</strong> <span class="badge">${s.badge}</span><br>Score: ${s.score}`;
+		section.appendChild(card);
+	  });
+	}
+
+	// 📢 Change Announcement
+	function updateAnnouncement() {
+	  document.getElementById('announcement').innerHTML = '📋 Announcement: Quiz results posted!';
+	}
+
+	// 🧪 Quiz Scoring
+	function submitQuiz() {
+	  const answer = parseInt(document.getElementById('quiz-input').value);
+	  const feedback = document.getElementById('quiz-feedback');
+	  if (answer === 8) {
+		feedback.innerHTML = '✅ Correct! You earned 5 points!';
+	  } else {
+		feedback.innerHTML = '❌ Try again. The answer is 8.';
+	  }
+	}
+
+	// 📊 Sort and Display Scores
+	function sortScores() {
+	  const tbody = document.querySelector('#score-table tbody');
+	  tbody.innerHTML = '';
+	  const sorted = [...students].sort((a, b) => b.score - a.score);
+	  sorted.forEach(s => {
+		const row = document.createElement('tr');
+		row.innerHTML = `<td>${s.name}</td><td>${s.score}</td>`;
+		tbody.appendChild(row);
+	  });
+	}
+
+	// 🧭 Onload Setup
+	window.onload = () => {
+	  showStudents();     // Populate cards
+	  sortScores();       // Initial table
+	};
+  </script>
+
+</body>
+</html>

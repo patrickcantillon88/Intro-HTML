@@ -1,0 +1,187 @@
+<!-- HTML5 Cheatsheet with Game + Enhancements -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 Cheatsheet + Game</title>
+  <style>
+	@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap');
+	body {
+	  font-family: 'Roboto Slab', serif;
+	  margin: 2rem;
+	  background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+	  color: #222;
+	  transition: background 1s ease;
+	}
+	#pong {
+	  display: block;
+	  margin: 2rem auto;
+	  background: #000;
+	  border: 2px solid #444;
+	}
+	#startBtn, #pauseBtn, #toggleDifficulty {
+	  display: inline-block;
+	  margin: 0.5rem;
+	  padding: 0.5rem 1.2rem;
+	  font-size: 1rem;
+	  border: none;
+	  border-radius: 4px;
+	  background-color: #004080;
+	  color: white;
+	  cursor: pointer;
+	}
+	#startBtn:hover, #pauseBtn:hover, #toggleDifficulty:hover {
+	  background-color: #002f5f;
+	}
+	#scoreBoard {
+	  text-align: center;
+	  font-size: 1.2rem;
+	  margin-top: 1rem;
+	}
+	#controls {
+	  text-align: center;
+	  margin-bottom: 1rem;
+	}
+	#instructions {
+	  text-align: center;
+	  margin-top: 0.5rem;
+	  font-size: 0.95rem;
+	  color: #555;
+	}
+  </style>
+</head>
+<body>
+  <h1>HTML5 Cheatsheet</h1>
+
+  <div id="controls">
+	<button id="startBtn" onclick="startGame()">Start Game</button>
+	<button id="pauseBtn" onclick="togglePause()">Pause</button>
+	<button id="toggleDifficulty" onclick="switchDifficulty()">Difficulty: Easy</button>
+  </div>
+  <div id="scoreBoard">Score: 0 | Time: 10 | High Score: 0</div>
+  <div id="instructions">Controls: W = Up | S = Down | Space = Pause</div>
+  <canvas id="pong" width="600" height="400"></canvas>
+
+  <script>
+	const canvas = document.getElementById("pong");
+	const ctx = canvas.getContext("2d");
+	const user = { x: 0, y: 160, width: 10, height: 80, color: "white" };
+	const ai = { x: 590, y: 160, width: 10, height: 80, color: "white" };
+	const ball = { x: 300, y: 200, radius: 10, speed: 4, velocityX: 4, velocityY: 4, color: "white" };
+
+	let wPressed = false, sPressed = false;
+	let score = 0, highScore = 0, time = 10;
+	let gameInterval, timerInterval, paused = false, gameRunning = false;
+	let difficulty = 'Easy';
+
+	const difficulties = {
+	  Easy: 0.07,
+	  Medium: 0.12,
+	  Hard: 0.18
+	};
+
+	function drawRect(x, y, w, h, color) {
+	  ctx.fillStyle = color;
+	  ctx.fillRect(x, y, w, h);
+	}
+	function drawCircle(x, y, r, color) {
+	  ctx.fillStyle = color;
+	  ctx.beginPath();
+	  ctx.arc(x, y, r, 0, Math.PI * 2);
+	  ctx.fill();
+	}
+
+	function draw() {
+	  drawRect(0, 0, canvas.width, canvas.height, "black");
+	  drawRect(user.x, user.y, user.width, user.height, user.color);
+	  drawRect(ai.x, ai.y, ai.width, ai.height, ai.color);
+	  drawCircle(ball.x, ball.y, ball.radius, ball.color);
+	}
+
+	function update() {
+	  if (wPressed && user.y > 0) user.y -= 6;
+	  if (sPressed && user.y < canvas.height - user.height) user.y += 6;
+
+	  ball.x += ball.velocityX;
+	  ball.y += ball.velocityY;
+
+	  if (ball.y + ball.radius > canvas.height || ball.y - ball.radius < 0) ball.velocityY = -ball.velocityY;
+
+	  ai.y += (ball.y - (ai.y + ai.height / 2)) * difficulties[difficulty];
+
+	  let player = ball.x < canvas.width / 2 ? user : ai;
+	  if (ball.x - ball.radius < player.x + player.width &&
+		  ball.x + ball.radius > player.x &&
+		  ball.y + ball.radius > player.y &&
+		  ball.y - ball.radius < player.y + player.height) {
+		ball.velocityX = -ball.velocityX;
+		if (player === user) {
+		  score++;
+		  ball.speed *= 1.05;
+		  ball.velocityX *= 1.05;
+		  ball.velocityY *= 1.05;
+		}
+	  }
+
+	  if (ball.x < 0 || ball.x > canvas.width) {
+		ball.x = 300;
+		ball.y = 200;
+		ball.velocityX = -ball.velocityX;
+	  }
+	}
+
+	function gameLoop() {
+	  if (!paused) {
+		update();
+		draw();
+		document.getElementById("scoreBoard").textContent = `Score: ${score} | Time: ${time} | High Score: ${highScore}`;
+	  }
+	}
+
+	function startGame() {
+	  score = 0;
+	  time = 10;
+	  gameRunning = true;
+	  paused = false;
+	  clearInterval(gameInterval);
+	  clearInterval(timerInterval);
+	  gameInterval = setInterval(gameLoop, 1000 / 60);
+	  timerInterval = setInterval(() => {
+		if (!paused) {
+		  time--;
+		  if (time <= 0) {
+			clearInterval(gameInterval);
+			clearInterval(timerInterval);
+			highScore = Math.max(highScore, score);
+			gameRunning = false;
+			document.getElementById("scoreBoard").textContent = `Game Over! Final Score: ${score} | High Score: ${highScore}`;
+		  }
+		}
+	  }, 1000);
+	}
+
+	function togglePause() {
+	  if (!gameRunning) return;
+	  paused = !paused;
+	}
+
+	function switchDifficulty() {
+	  if (difficulty === 'Easy') difficulty = 'Medium';
+	  else if (difficulty === 'Medium') difficulty = 'Hard';
+	  else difficulty = 'Easy';
+	  document.getElementById("toggleDifficulty").textContent = `Difficulty: ${difficulty}`;
+	}
+
+	window.addEventListener("keydown", e => {
+	  if (e.key === 'w' || e.key === 'W') wPressed = true;
+	  if (e.key === 's' || e.key === 'S') sPressed = true;
+	  if (e.key === ' ') togglePause();
+	});
+	window.addEventListener("keyup", e => {
+	  if (e.key === 'w' || e.key === 'W') wPressed = false;
+	  if (e.key === 's' || e.key === 'S') sPressed = false;
+	});
+  </script>
+</body>
+</html>

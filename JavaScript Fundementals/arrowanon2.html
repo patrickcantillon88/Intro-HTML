@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Arrow vs Anonymous Function in Object</title>
+  <style>
+	body { font-family: Arial, sans-serif; padding: 20px; }
+	button { margin: 10px; padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h2>Click the Buttons to See the Difference</h2>
+
+  <button id="brokenBtn">Regular Function</button>
+  <button id="workingBtn">Arrow Function</button>
+
+  <p id="result"></p>
+
+  <script>
+	const display = document.getElementById("result");
+
+	const objRegular = {
+	  name: "Patrick",
+	  showName: function () {
+		// Using regular function here (WRONG choice for callback!)
+		document.getElementById("brokenBtn").addEventListener("click", function () {
+		  display.textContent = "❌ Regular Function: Hello " + this.name;
+		});
+	  }
+	};
+
+	const objArrow = {
+	  name: "Patrick",
+	  showName: function () {
+		// Arrow function inherits `this` correctly
+		document.getElementById("workingBtn").addEventListener("click", () => {
+		  display.textContent = "✅ Arrow Function: Hello " + this.name;
+		});
+	  }
+	};
+
+	objRegular.showName();
+	objArrow.showName();
+  </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Object Interactions - School Analogy</title>
+  <style>
+	body { font-family: Arial, sans-serif; padding: 1rem; }
+	.section { margin-bottom: 2rem; border-bottom: 1px solid #ccc; padding-bottom: 1rem; }
+	h2 { color: #2c3e50; }
+	table { border-collapse: collapse; width: 100%; margin-top: 2rem; }
+	th, td { border: 1px solid #999; padding: 0.5rem; text-align: left; }
+	th { background-color: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <h1>🎓 Interactive DOM Object Examples (Education Context)</h1>
+
+  <div class="section">
+	<h2>🗣️ alert() — Teacher Announcement</h2>
+	<button onclick="alert('Reminder: Submit your assignment by Friday!')">
+	  Show Announcement
+	</button>
+  </div>
+
+  <div class="section">
+	<h2>🗺️ location — Go to Different Class Page</h2>
+	<button onclick="location.href='https://example.com/science-class.html'">
+	  Go to Science Class Page
+	</button>
+  </div>
+
+  <div class="section">
+	<h2>🕓 history — Go Back to Previous Lesson</h2>
+	<button onclick="history.back()">
+	  ⬅️ Go Back
+	</button>
+  </div>
+
+  <div class="section">
+	<h2>📋 document — Update Noticeboard</h2>
+	<button onclick="document.getElementById('notice').innerText = 'New Notice: School Trip on Monday!'">
+	  Update Noticeboard
+	</button>
+	<p id="notice">Old Notice: Math quiz on Friday.</p>
+  </div>
+
+  <div class="section">
+	<h2>🧑‍🎓 navigator — Show Student Device Info</h2>
+	<button onclick="document.getElementById('device').innerText = navigator.userAgent">
+	  Show My Browser Info
+	</button>
+	<p id="device">Your device info will appear here.</p>
+  </div>
+
+  <div class="section">
+	<h2>🖥️ screen — Display Screen Size</h2>
+	<button onclick="document.getElementById('screenSize').innerText = 'Width: ' + screen.width + ', Height: ' + screen.height">
+	  Show Screen Dimensions
+	</button>
+	<p id="screenSize">Screen info will show here.</p>
+  </div>
+
+  <h2>📘 DOM Manipulation Methods (Education Context)</h2>
+  <table>
+	<thead>
+	  <tr>
+		<th>Method</th>
+		<th>What It Does</th>
+		<th>🎓 School-Based Analogy</th>
+		<th>Education Use Case</th>
+	  </tr>
+	</thead>
+	<tbody>
+	  <tr>
+		<td><code>getElementById()</code></td>
+		<td>Selects an element by ID</td>
+		<td>Calling on a student by name tag</td>
+		<td>Show/hide a quiz question based on its ID</td>
+	  </tr>
+	  <tr>
+		<td><code>createElement()</code></td>
+		<td>Creates a new HTML element</td>
+		<td>Printing a new worksheet</td>
+		<td>Add new question cards dynamically</td>
+	  </tr>
+	  <tr>
+		<td><code>appendChild()</code></td>
+		<td>Adds a child element to another</td>
+		<td>Pinning a worksheet to the board</td>
+		<td>Display a student’s submitted answer on screen</td>
+	  </tr>
+	  <tr>
+		<td><code>innerHTML</code></td>
+		<td>Reads/changes content inside an element</td>
+		<td>Rewriting the whiteboard</td>
+		<td>Update lesson objectives live during class</td>
+	  </tr>
+	  <tr>
+		<td><code>setAttribute()</code></td>
+		<td>Sets an attribute on an element</td>
+		<td>Labeling a student’s project folder</td>
+		<td>Tag images with src, or set input as required</td>
+	  </tr>
+	  <tr>
+		<td><code>classList.add()</code></td>
+		<td>Adds a class to an element</td>
+		<td>Giving a student a badge</td>
+		<td>Highlight correct answers in green</td>
+	  </tr>
+	  <tr>
+		<td><code>removeChild()</code></td>
+		<td>Removes a child node</td>
+		<td>Taking a poster down from the board</td>
+		<td>Remove outdated announcements</td>
+	  </tr>
+	  <tr>
+		<td><code>querySelector()</code></td>
+		<td>Selects the first matching CSS selector</td>
+		<td>Asking "the first student in uniform"</td>
+		<td>Grab the first error message box</td>
+	  </tr>
+	  <tr>
+		<td><code>addEventListener()</code></td>
+		<td>Binds a function to an event</td>
+		<td>Teacher responds when student raises hand</td>
+		<td>Run validation on typing or clicking</td>
+	  </tr>
+	</tbody>
+  </table>
+
+</body>
+</html>

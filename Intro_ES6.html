@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intro to JavaScript & ES6</title>
+</head>
+<body>
+
+  <h1>JavaScript & ES6 Demo</h1>
+
+  <!-- DOM element for interaction -->
+  <p id="output">This content will be changed by JavaScript.</p>
+
+  <!-- Button to trigger event -->
+  <button onclick="handleClick()">Click Me</button>
+
+  <script>
+	// Inline JavaScript example
+	function handleClick() {
+	  // Alert pop-up
+	  alert("Button clicked!");
+
+	  // Confirm dialog
+	  const userConfirmed = confirm("Do you want to change the content?");
+
+	  // If user confirms, show prompt and change content
+	  if (userConfirmed) {
+		const userInput = prompt("Enter some new text:");
+		if (userInput !== null) {
+		  document.getElementById("output").textContent = userInput;
+		}
+	  }
+
+	  // Console log
+	  console.log("Button was clicked and prompt completed.");
+	}
+  </script>
+
+  <!-- External JS option (for demonstration only) -->
+  <!-- <script src="script.js"></script> -->
+
+</body>
+</html>

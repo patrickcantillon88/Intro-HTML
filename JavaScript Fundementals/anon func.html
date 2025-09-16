@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Arrow Function Callback Demo</title>
+</head>
+<body>
+  <h1>Click the Button Below</h1>
+  <button id="greetBtn">Greet Me</button>
+
+  <script>
+	// Access the button element
+	const button = document.getElementById("greetBtn");
+
+	// Use an anonymous arrow function as the callback
+	button.addEventListener("click", () => {
+	  alert("Hello, Patrick! 👋 Great to see you!");
+	});
+  </script>
+</body>
+</html>

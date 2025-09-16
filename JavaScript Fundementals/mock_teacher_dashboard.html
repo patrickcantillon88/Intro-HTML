@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced School DOM Dashboard</title>
+  <style>
+	body { font-family: 'Segoe UI', sans-serif; padding: 20px; background: #eef2f5; }
+	.concept-label { background: #ffe066; padding: 5px; font-weight: bold; border-left: 4px solid #f59f00; margin: 20px 0 10px; }
+	.card { background: #fff; padding: 15px; margin: 10px 0; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+	.highlight { background: #cce5ff; }
+	.subject { font-style: italic; color: #555; }
+  </style>
+</head>
+<body>
+
+  <h1>🏫 Advanced School Dashboard</h1>
+
+  <!-- 🔹 Concept 1: Accessing Elements in the DOM -->
+  <div class="concept-label">🔹 Concept 1: Accessing Elements in the DOM</div>
+  <button onclick="highlightStudent('liam')">📣 Highlight Liam</button>
+  <button onclick="showAllStudents()">👥 Show All Students</button>
+
+  <!-- 🔹 Concept 3: Creating and Adding Elements -->
+  <div class="concept-label">🔹 Concept 3: Creating and Adding Elements</div>
+  <div id="students-section"></div>
+
+  <!-- 🔹 Concept 4: Changing Content Dynamically -->
+  <div class="concept-label">🔹 Concept 4: Changing Content Dynamically</div>
+  <div id="announcement" class="card">📋 Announcement: Today is math assessment day.</div>
+  <button onclick="updateAnnouncement()">📢 Update Announcement</button>
+
+  <!-- 🔹 Concept 5: Styling with JavaScript -->
+  <div class="concept-label">🔹 Concept 5: Styling with JavaScript</div>
+  <button onclick="changeScoreColor()">🎨 Color Top Scorer</button>
+
+  <!-- 🔹 Concept 2: Looping Through Nodes + 🔹 Concept 6: Modifying Attributes -->
+  <div class="concept-label">🔹 Concept 2 & 6: Looping Through Students + Modifying Attributes</div>
+  <button onclick="updateScores()">🔄 Boost Scores</button>
+
+  <!-- 🔹 Concept 7: Managing Windows and Events -->
+  <div class="concept-label">🔹 Concept 7: Managing Windows and Events</div>
+  <button onclick="window.open('https://school.example.com/portal','_blank')">🌐 Open School Portal</button>
+
+  <script>
+	// 📚 Mock Data Sources
+	const students = [
+	  { id: 'emma', name: 'Emma Nguyen', subject: 'Math', score: 88 },
+	  { id: 'liam', name: 'Liam Tran', subject: 'Science', score: 95 },
+	  { id: 'ava', name: 'Ava Le', subject: 'History', score: 76 },
+	  { id: 'noah', name: 'Noah Do', subject: 'Math', score: 82 },
+	];
+
+	// 🔹 Concept 3: Create and Add Student Cards
+	function showAllStudents() {
+	  const section = document.getElementById('students-section'); // Concept 1
+	  section.innerHTML = ''; // Reset section
+	  students.forEach(student => { // Concept 2
+		const card = document.createElement('div'); // Concept 3
+		card.className = 'card';
+		card.id = student.id;
+		card.setAttribute('data-subject', student.subject); // Concept 6
+		card.innerHTML = `<strong>${student.name}</strong><br><span class="subject">${student.subject}</span><br>Score: <span class="score">${student.score}</span>`;
+		section.appendChild(card); // Concept 3
+	  });
+	}
+
+	// 🔹 Concept 1: Access Element by ID
+	function highlightStudent(id) {
+	  const el = document.getElementById(id); // Concept 1
+	  if (el) el.classList.toggle('highlight');
+	}
+
+	// 🔹 Concept 4: Change Announcement
+	function updateAnnouncement() {
+	  document.getElementById('announcement').innerHTML = '📋 Announcement: Tomorrow is science fair day!'; // Concept 4
+	}
+
+	// 🔹 Concept 5: Styling Top Scorer
+	function changeScoreColor() {
+	  let topScore = 0;
+	  let topStudent = null;
+	  students.forEach(s => {
+		if (s.score > topScore) {
+		  topScore = s.score;
+		  topStudent = s.id;
+		}
+	  });
+	  const el = document.getElementById(topStudent); // Concept 1
+	  if (el) el.style.backgroundColor = '#ffdddd'; // Concept 5
+	}
+
+	// 🔹 Concept 2 + 6: Loop and Modify Attributes
+	function updateScores() {
+	  students.forEach(student => { // Concept 2
+		const el = document.getElementById(student.id); // Concept 1
+		let newScore = student.score + 5;
+		el.querySelector('.score').innerHTML = newScore; // Concept 4
+		el.setAttribute('data-score', newScore); // Concept 6
+	  });
+	}
+
+	// 🔹 Concept 7: window.onload + scrollTo
+	window.onload = () => {
+	  showAllStudents(); // Auto-render students at load
+	  window.scrollTo({ top: 0, behavior: 'smooth' }); // Concept 7
+	};
+  </script>
+
+</body>
+</html>

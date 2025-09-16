@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Arrow Function Counter</title>
+</head>
+<body>
+  <h1>Watch the console increment every second</h1>
+  <script>
+	function Counter() {
+	  this.count = 0;
+	  setInterval(() => {
+		this.count++;
+		console.log('Arrow:', this.count);
+	  }, 1000); // ✅ `this` refers to the Counter instance
+	}
+
+	new Counter();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Analogy DOM Examples</title>
+  <style>
+	.student {
+	  padding: 0.5rem;
+	  margin: 0.5rem 0;
+	  border: 1px solid #ccc;
+	  border-radius: 5px;
+	}
+	.highlight {
+	  background-color: #fffa99;
+	}
+  </style>
+</head>
+<body>
+  <h1>🏫 Student Register - DOM Analogies</h1>
+
+  <!-- 🧑‍🎓 Each student is a DOM node -->
+  <div id="studentList">
+	<div class="student" id="emma" data-year="6">Emma – Year 6</div>
+	<div class="student" id="liam" data-year="5">Liam – Year 5</div>
+	<div class="student" id="ava" data-year="5">Ava – Year 5</div>
+  </div>
+
+  <button onclick="callStudentById()">Call on Emma (getElementById)</button>
+  <button onclick="highlightYear5()">Highlight Year 5 (getElementsByTagName)</button>
+  <button onclick="addNewStudent()">Add New Student (createElement + appendChild)</button>
+  <button onclick="changeUniforms()">Change Uniforms (style)</button>
+
+  <script>
+	function callStudentById() {
+	  const emma = document.getElementById("emma");
+	  emma.style.backgroundColor = "#d0f0c0"; // Like calling on Emma to answer
+	  emma.innerHTML += " ✅ Present!";
+	}
+
+	function highlightYear5() {
+	  const students = document.getElementsByTagName("div");
+	  for (let student of students) {
+		if (student.dataset.year === "5") {
+		  student.classList.add("highlight"); // Highlight all Year 5 students
+		}
+	  }
+	}
+
+	function addNewStudent() {
+	  const newStudent = document.createElement("div"); // Print new worksheet
+	  newStudent.className = "student";
+	  newStudent.setAttribute("data-year", "4");
+	  newStudent.innerText = "Noah – Year 4 (new)";
+	  document.getElementById("studentList").appendChild(newStudent); // Pin it to wall
+	}
+
+	function changeUniforms() {
+	  const students = document.querySelectorAll(".student");
+	  students.forEach(student => {
+		student.style.border = "2px solid navy"; // Change their uniform style
+		student.style.color = "#003366";
+	  });
+	}
+  </script>
+</body>
+</html>

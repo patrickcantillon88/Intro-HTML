@@ -1,0 +1,47 @@
+<!-- Canvas for step-by-step interactive JS form validation with education-based analogies -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Contact Form</title>
+  <!-- This script tag tells the browser we are writing JavaScript -->
+  <script type="application/javascript">
+	function checkdata() {
+	  // 🎓 Step 1: Access the form elements by ID
+	  var username = document.getElementById("name");
+	  var email_address = document.getElementById("email");
+
+	  // 🧪 Step 2: Check if the name field is empty
+	  if (username.value == "") {
+		alert("Please enter the name");  // like a teacher prompting the student
+		username.focus();                // move cursor back to the name field
+		return false;                    // stop the form from submitting
+	  }
+
+	  // 📧 Step 3: Check if the email field is empty
+	  if (email_address.value == "") {
+		alert("Please enter the email");  // another teacher prompt
+		email_address.focus();            // move cursor to email input
+		return false;                     // halt form submission
+	  }
+
+	  // ✅ Step 4: Everything looks good — approve the form
+	  return true;
+	}
+  </script>
+</head>
+<body>
+  <h2>Enter your contact details (Student Register Form)</h2>
+  <!-- Imagine this is a form students fill in during class enrollment -->
+  <form id="form1" onsubmit="return checkdata()">
+	<label for="name">Name:</label>
+	<input type="text" id="name" name="name">
+	<br><br>
+	<label for="email">Email Address:</label>
+	<input type="text" id="email" name="email">
+	<br><br>
+	<input type="submit" value="Submit">
+	<input type="reset" value="Reset">
+  </form>
+</body>
+</html>

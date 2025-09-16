@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Callback Comparison: Arrow vs Anonymous</title>
+  <style>
+	body { font-family: sans-serif; padding: 30px; }
+	button { margin: 10px; padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h2>Click a Button to Trigger a Callback</h2>
+
+  <button id="arrowBtn">Arrow Function Callback</button>
+  <button id="anonBtn">Anonymous Function Callback</button>
+
+  <p id="output"></p>
+
+  <script>
+	const output = document.getElementById("output");
+
+	// ⬅️ Arrow function callback
+	document.getElementById("arrowBtn").addEventListener("click", () => {
+	  output.textContent = "✅ Arrow Function: Hello Patrick!";
+	});
+
+	// 🧭 Traditional anonymous function callback
+	document.getElementById("anonBtn").addEventListener("click", function () {
+	  output.textContent = "💬 Anonymous Function: Good to see you, Patrick!";
+	});
+  </script>
+</body>
+</html>

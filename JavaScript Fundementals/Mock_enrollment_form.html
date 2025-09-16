@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JavaScript Learning Institute - Enrollment</title>
+
+  <!-- 🖌️ CSS Styling Hook -->
+  <style>
+	#enrollForm {
+	  max-width: 400px;
+	  margin: auto;
+	  font-family: sans-serif;
+	}
+	.form-label {
+	  font-weight: bold;
+	}
+	.form-field {
+	  margin-bottom: 1em;
+	}
+	#submitBtn {
+	  background-color: #007acc;
+	  color: white;
+	  padding: 0.5em 1em;
+	  border: none;
+	  cursor: pointer;
+	}
+  </style>
+</head>
+
+<body>
+  <!-- 📋 Main Form -->
+  <form id="enrollForm" name="enrollForm">
+	<div class="form-field">
+	  <label for="studentName" class="form-label">Full Name:</label>
+	  <input type="text" id="studentName" name="studentName" required />
+	</div>
+
+	<div class="form-field">
+	  <label for="email" class="form-label">Email Address:</label>
+	  <input type="email" id="email" name="email" required />
+	</div>
+
+	<div class="form-field">
+	  <label for="course" class="form-label">Choose Your Course:</label>
+	  <select id="course" name="course">
+		<option value="jsBasics">JS Basics</option>
+		<option value="domMastery">DOM Mastery</option>
+		<option value="advancedAsync">Advanced Async</option>
+	  </select>
+	</div>
+
+	<button type="submit" id="submitBtn">Enroll Now</button>
+  </form>
+
+  <!-- 🎯 DOM Interaction Script -->
+  <script>
+	document.getElementById("enrollForm").addEventListener("submit", function(event) {
+	  event.preventDefault(); // 🚫 Stop the form from auto-submitting
+
+	  const name = document.getElementById("studentName").value;
+	  const course = document.getElementById("course").value;
+
+	  // 🎉 Simulate Enrollment Confirmation
+	  alert(`Enrollment successful for ${name} in ${course}!`);
+	});
+  </script>
+</body>
+</html>

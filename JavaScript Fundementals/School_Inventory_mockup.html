@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📦 Classroom Supply Tracker</title>
+  <style>
+	body {
+	  font-family: sans-serif;
+	  padding: 2rem;
+	}
+	.inventory {
+	  background: #f9f9f9;
+	  padding: 1rem;
+	  border-radius: 6px;
+	}
+	.item {
+	  margin-bottom: 1rem;
+	}
+	.status {
+	  font-weight: bold;
+	  padding-left: 10px;
+	}
+	.sufficient {
+	  color: green;
+	}
+	.low {
+	  color: orange;
+	}
+	.out {
+	  color: red;
+	}
+	.controls {
+	  margin-top: 0.5rem;
+	}
+	.controls input[type="number"] {
+	  width: 60px;
+	  margin-right: 8px;
+	}
+  </style>
+</head>
+<body>
+  <h1>📚 Classroom Supply Inventory</h1>
+  <p>This tracks what’s left in the classroom cupboard. Time to restock?</p>
+
+  <div class="inventory" id="inventoryStatus"></div>
+
+  <script>
+	// 🎓 Exercise 4: Track School Supply Stock Levels with Editing and Restocking
+
+	// Step 1: Sample classroom supply data
+	const inventory = [
+	  { item: "Pencils", quantity: 12 },
+	  { item: "Notebooks", quantity: 3 },
+	  { item: "Markers", quantity: 0 },
+	  { item: "Rulers", quantity: 7 },
+	  { item: "Erasers", quantity: 1 }
+	];
+
+	// Step 2: Display stock status
+	function showStockStatus(list) {
+	  const container = document.getElementById("inventoryStatus");
+	  container.innerHTML = "";
+
+	  list.forEach((supply, index) => {
+		let status = "";
+		let statusClass = "";
+
+		if (supply.quantity === 0) {
+		  status = "❌ Out of stock";
+		  statusClass = "out";
+		} else if (supply.quantity <= 3) {
+		  status = "⚠️ Low";
+		  statusClass = "low";
+		} else {
+		  status = "✅ Sufficient";
+		  statusClass = "sufficient";
+		}
+
+		const div = document.createElement("div");
+		div.className = "item";
+
+		div.innerHTML = `
+		  <span><strong>${supply.item}</strong> (x${supply.quantity})</span>
+		  <span class="status ${statusClass}">${status}</span>
+		  <div class="controls">
+			<label>Restock:</label>
+			<input type="number" min="1" id="input-${index}" placeholder="Qty">
+			<button onclick="restockItem(${index})">Add</button>
+		  </div>
+		`;
+
+		container.appendChild(div);
+	  });
+	}
+
+	// Step 3: Handle restock
+	function restockItem(index) {
+	  const input = document.getElementById(`input-${index}`);
+	  const amount = parseInt(input.value);
+	  if (!isNaN(amount) && amount > 0) {
+		inventory[index].quantity += amount;
+		showStockStatus(inventory);
+	  }
+	}
+
+	// Initial render
+	showStockStatus(inventory);
+  </script>
+</body>
+</html>

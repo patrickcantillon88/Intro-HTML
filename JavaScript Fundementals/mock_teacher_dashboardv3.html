@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtual School Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+	body { font-family: 'Segoe UI', sans-serif; background: #eef2f5; padding: 20px; }
+	.concept-label { background: #ffe066; padding: 5px; font-weight: bold; border-left: 4px solid #f59f00; margin: 20px 0 10px; }
+	.card { background: #fff; padding: 15px; margin: 10px 0; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+	.badge { font-size: 18px; color: gold; margin-left: 5px; }
+	.table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+	.table th, .table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+	input, select, button { margin: 5px; padding: 5px; }
+	ul#leaderboard { list-style: none; padding-left: 0; }
+	ul#leaderboard li { background: #fff; margin: 5px 0; padding: 8px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <h1>🏫 Interactive School Dashboard</h1>
+
+  <!-- 🔹 Concept 1: DOM Access & Login -->
+  <div class="concept-label">🔹 Concept 1: DOM Access & Login Simulation</div>
+  <input type="text" id="login-input" placeholder="Enter your name">
+  <button onclick="handleLogin()">🔐 Login</button>
+  <div id="login-status" class="card"></div>
+
+  <!-- 🔹 Concept 3, 6, 11: Cards + Filtering + Attributes -->
+  <div class="concept-label">🔹 Concept 3, 6, 11: Cards, Attributes, Filters</div>
+  <label>Filter by Subject:</label>
+  <select id="subject-filter" onchange="filterStudentsBySubject()">
+	<option value="All">All</option>
+	<option value="Math">Math</option>
+	<option value="Science">Science</option>
+	<option value="History">History</option>
+  </select>
+
+  <label>Min Score:</label>
+  <input type="number" id="min-score" value="0" onchange="filterByScore()">
+  <div id="student-cards"></div>
+
+  <!-- 🔹 Concept 4: Announcement -->
+  <div class="concept-label">🔹 Concept 4: Dynamic Content</div>
+  <div id="announcement" class="card">📋 Announcement: Quiz Day!</div>
+  <button onclick="updateAnnouncement()">📝 Update Announcement</button>
+
+  <!-- 🔹 Concept 9, 10: Quiz + Score Table -->
+  <div class="concept-label">🔹 Concept 9 & 10: Quiz Submission + Score Sorting</div>
+  <label>What is 5 + 3?</label>
+  <input type="number" id="quiz-input">
+  <button onclick="submitQuiz()">✅ Submit</button>
+  <div id="quiz-feedback" class="card"></div>
+  <button onclick="sortScores()">↕️ Sort Scores</button>
+  <table class="table" id="score-table">
+	<thead><tr><th>Name</th><th>Subject</th><th>Score</th></tr></thead>
+	<tbody></tbody>
+  </table>
+
+  <!-- 🔹 Concept 12: Chart -->
+  <div class="concept-label">🔹 Concept 12: Score Chart</div>
+  <canvas id="scoreChart" width="400" height="200"></canvas>
+
+  <!-- 🔹 Concept 13: Leaderboard -->
+  <div class="concept-label">🔹 Concept 13: Leaderboard</div>
+  <ul id="leaderboard"></ul>
+
+  <script>
+	// 🎒 Student Data
+	const students = [
+	  { id: 'emma', name: 'Emma Nguyen', subject: 'Math', score: 88, badge: '🏅' },
+	  { id: 'liam', name: 'Liam Tran', subject: 'Science', score: 95, badge: '🥇' },
+	  { id: 'ava', name: 'Ava Le', subject: 'History', score: 76, badge: '🎖️' },
+	  { id: 'noah', name: 'Noah Do', subject: 'Math', score: 82, badge: '' }
+	];
+
+	// 🔐 Concept 1: Login
+	function handleLogin() {
+	  const name = document.getElementById('login-input').value;
+	  const status = document.getElementById('login-status');
+	  status.innerHTML = name ? `👋 Welcome, ${name}!` : `⚠️ Please enter your name.`;
+	}
+
+	// 🧑‍🎓 Concept 3: Render Cards
+	function renderStudentCards(data) {
+	  const container = document.getElementById('student-cards');
+	  container.innerHTML = '';
+	  data.forEach(s => {
+		const card = document.createElement('div');
+		card.className = 'card';
+		card.setAttribute('data-subject', s.subject);
+		card.setAttribute('data-score', s.score);
+		card.innerHTML = `<strong>${s.name}</strong> <span class="badge">${s.badge}</span><br>Subject: ${s.subject}<br>Score: ${s.score}`;
+		container.appendChild(card);
+	  });
+	}
+
+	// 📝 Concept 4: Announcement
+	function updateAnnouncement() {
+	  document.getElementById('announcement').innerHTML = '📋 Announcement: Science fair is tomorrow!';
+	}
+
+	// 🧪 Concept 9: Quiz Submission
+	function submitQuiz() {
+	  const answer = parseInt(document.getElementById('quiz-input').value);
+	  const feedback = document.getElementById('quiz-feedback');
+	  feedback.innerHTML = (answer === 8) ? '✅ Correct! Well done!' : '❌ Incorrect. Try again!';
+	}
+
+	// 📊 Concept 10: Score Table
+	function renderScoreTable(data) {
+	  const tbody = document.querySelector('#score-table tbody');
+	  tbody.innerHTML = '';
+	  data.forEach(s => {
+		const row = document.createElement('tr');
+		row.innerHTML = `<td>${s.name}</td><td>${s.subject}</td><td>${s.score}</td>`;
+		tbody.appendChild(row);
+	  });
+	}
+
+	function sortScores() {
+	  const sorted = [...students].sort((a, b) => b.score - a.score);
+	  renderScoreTable(sorted);
+	}
+
+	// 🔎 Concept 11: Subject Filter
+	function filterStudentsBySubject() {
+	  const subject = document.getElementById('subject-filter').value;
+	  const filtered = (subject === 'All') ? students : students.filter(s => s.subject === subject);
+	  renderStudentCards(filtered);
+	}
+
+	// 🔎 Concept 11: Score Filter
+	function filterByScore() {
+	  const minScore = parseInt(document.getElementById('min-score').value);
+	  const filtered = students.filter(s => s.score >= minScore);
+	  renderStudentCards(filtered);
+	}
+
+	// 📊 Concept 12: Chart.js
+	function renderScoreChart() {
+	  const ctx = document.getElementById('scoreChart').getContext('2d');
+	  new Chart(ctx, {
+		type: 'bar',
+		data: {
+		  labels: students.map(s => s.name),
+		  datasets: [{
+			label: 'Scores',
+			data: students.map(s => s.score),
+			backgroundColor: '#4dabf7'
+		  }]
+		},
+		options: {
+		  responsive: true,
+		  scales: {
+			y: { beginAtZero: true }
+		  }
+		}
+	  });
+	}
+
+	// 🏆 Concept 13: Leaderboard
+	function renderLeaderboard() {
+	  const board = document.getElementById('leaderboard');
+	  board.innerHTML = '';
+	  const ranked = [...students].sort((a, b) => b.score - a.score);
+	  ranked.forEach((s, i) => {
+		const li = document.createElement('li');
+		li.innerHTML = `#${i+1} ${s.name} - ${s.score} ${s.badge}`;
+		board.appendChild(li);
+	  });
+	}
+
+	// 🧭 Init Dashboard
+	window.onload = () => {
+	  renderStudentCards(students);
+	  renderScoreTable(students);
+	  renderScoreChart();
+	  renderLeaderboard();
+	};
+  </script>
+
+</body>
+</html>

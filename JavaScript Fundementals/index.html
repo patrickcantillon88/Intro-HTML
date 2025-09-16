@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather Widget Multi-City</title>
+  <style>
+	body {
+	  margin: 0;
+	  padding: 0;
+	  font-family: sans-serif;
+	  text-align: center;
+	  transition: background 1s ease;
+	}
+	canvas {
+	  background-color: transparent;
+	  display: block;
+	  margin: 20px auto;
+	}
+	.modeToggle {
+	  margin: 10px auto;
+	  font-size: 14px;
+	}
+	.cityOptions label {
+	  margin-right: 20px;
+	}
+  </style>
+</head>
+<body id="pageBody">
+  <h2>📍 Weather</h2>
+  <p id="weatherDisplay">Loading weather...</p>
+
+  <div class="modeToggle">
+	<label><input type="checkbox" id="modeSwitch" /> Use Live Weather</label>
+  </div>
+
+  <div class="modeToggle cityOptions">
+	<label><input type="radio" name="city" value="Ho Chi Minh,VN" checked /> Thanh pho Ho Chi Minh, VN</label>
+	<label><input type="radio" name="city" value="Manchester,GB" /> Manchester, GB</label>
+	<label><input type="radio" name="city" value="Abu Dhabi,AE" /> Abu Dhabi, AE</label>
+  </div>
+
+  <canvas id="weatherCanvas" width="400" height="200"></canvas>
+
+  <script>
+	const API_KEY = "d72543dd37e4bfb3ff63869cf0de7e91";
+	let currentCity = "Ho Chi Minh,VN";
+
+	const body = document.getElementById("pageBody");
+	const modeSwitch = document.getElementById("modeSwitch");
+	const weatherDisplay = document.getElementById("weatherDisplay");
+	const cityRadios = document.querySelectorAll("input[name='city']");
+
+	cityRadios.forEach(radio => {
+	  radio.addEventListener("change", () => {
+		currentCity = radio.value;
+		fetchWeather(modeSwitch.checked);
+	  });
+	});
+
+	modeSwitch.addEventListener("change", () => {
+	  fetchWeather(modeSwitch.checked);
+	});
+
+	function fetchWeather(useLive) {
+	  weatherDisplay.innerText = "Loading weather...";
+	  const cityName = currentCity.split(",")[0]; // for fallback label
+
+	  if (!useLive) {
+		const fallbackTemps = {
+		  "Ho Chi Minh,VN": { condition: "Clouds", temp: 27.0 },
+		  "Manchester,GB": { condition: "Rain", temp: 17.0 },
+		  "Abu Dhabi,AE": { condition: "Clear", temp: 39.0 }
+		};
+		const mock = fallbackTemps[currentCity] || { condition: "Clear", temp: 25.0 };
+		renderWeather(mock.condition, mock.temp);
+		return;
+	  }
+
+	  const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(currentCity)}&appid=${API_KEY}&units=metric`;
+
+	  fetch(url)
+		.then(res => res.json())
+		.then(data => {
+		  if (!data.weather || !data.weather.length) throw new Error("Missing weather");
+		  renderWeather(data.weather[0].main, data.main.temp);
+		})
+		.catch(err => {
+		  console.warn("⚠️ API failed:", err.message);
+		  renderWeather("Clouds", 25.0);
+		});
+	}
+
+	function renderWeather(condition, temp) {
+	  const today = new Date().toDateString();
+	  weatherDisplay.innerText = `📅 ${today} | ${condition} | ${temp.toFixed(1)}°C`;
+	  animateWeather(condition);
+	  setBackground(condition);
+	}
+
+	function setBackground(condition) {
+	  const bg = {
+		Snow: "linear-gradient(#aee1f9, #ffffff)",
+		Rain: "linear-gradient(#778899, #4f4f4f)",
+		Clear: "linear-gradient(#87ceeb, #ffe57f)",
+		Clouds: "linear-gradient(#d3d3d3, #a9a9a9)"
+	  };
+	  body.style.background = bg[condition] || "#f4f4f4";
+	}
+
+	// Canvas animations
+	function animateWeather(condition) {
+	  const canvas = document.getElementById("weatherCanvas");
+	  const ctx = canvas.getContext("2d");
+	  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+	  if (condition === "Snow") return snow(ctx);
+	  if (condition === "Rain") return rain(ctx);
+	  if (condition === "Clear") return sun(ctx);
+	  cloud(ctx); // default
+	}
+
+	function snow(ctx) {
+	  const flakes = Array.from({ length: 50 }, () => ({ x: Math.random() * 400, y: Math.random() * 200, r: Math.random() * 2 + 1, speed: Math.random() * 1 + 0.5 }));
+	  function draw() {
+		ctx.clearRect(0, 0, 400, 200);
+		ctx.fillStyle = "white";
+		flakes.forEach(f => {
+		  ctx.beginPath();
+		  ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+		  ctx.fill();
+		  f.y += f.speed;
+		  if (f.y > 200) f.y = -f.r;
+		});
+		requestAnimationFrame(draw);
+	  }
+	  draw();
+	}
+
+	function rain(ctx) {
+	  const drops = Array.from({ length: 60 }, () => ({ x: Math.random() * 400, y: Math.random() * 200, length: Math.random() * 20 + 10, speed: Math.random() * 3 + 2 }));
+	  function draw() {
+		ctx.clearRect(0, 0, 400, 200);
+		ctx.strokeStyle = "lightblue";
+		ctx.lineWidth = 1;
+		drops.forEach(d => {
+		  ctx.beginPath();
+		  ctx.moveTo(d.x, d.y);
+		  ctx.lineTo(d.x, d.y + d.length);
+		  ctx.stroke();
+		  d.y += d.speed;
+		  if (d.y > 200) d.y = -d.length;
+		});
+		requestAnimationFrame(draw);
+	  }
+	  draw();
+	}
+
+	function sun(ctx) {
+	  const x = 200, y = 100, r = 40;
+	  let angle = 0;
+	  function draw() {
+		ctx.clearRect(0, 0, 400, 200);
+		ctx.fillStyle = "gold";
+		ctx.beginPath();
+		ctx.arc(x, y, r, 0, Math.PI * 2);
+		ctx.fill();
+		for (let i = 0; i < 8; i++) {
+		  const rayAngle = angle + i * (Math.PI / 4);
+		  const x1 = x + Math.cos(rayAngle) * r;
+		  const y1 = y + Math.sin(rayAngle) * r;
+		  const x2 = x + Math.cos(rayAngle) * (r + 20);
+		  const y2 = y + Math.sin(rayAngle) * (r + 20);
+		  ctx.strokeStyle = "gold";
+		  ctx.beginPath();
+		  ctx.moveTo(x1, y1);
+		  ctx.lineTo(x2, y2);
+		  ctx.stroke();
+		}
+		angle += 0.01;
+		requestAnimationFrame(draw);
+	  }
+	  draw();
+	}
+
+	function cloud(ctx) {
+	  let x = 0;
+	  function draw() {
+		ctx.clearRect(0, 0, 400, 200);
+		ctx.fillStyle = "#ccc";
+		ctx.beginPath();
+		ctx.arc(x + 100, 100, 30, 0, Math.PI * 2);
+		ctx.arc(x + 130, 100, 40, 0, Math.PI * 2);
+		ctx.arc(x + 160, 100, 30, 0, Math.PI * 2);
+		ctx.fill();
+		x += 0.5;
+		if (x > 200) x = -100;
+		requestAnimationFrame(draw);
+	  }
+	  draw();
+	}
+
+	// Theme detection
+	(() => {
+	  const theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+	  body.classList.add(theme);
+	})();
+
+	// Initial weather load
+	fetchWeather(false);
+  </script>
+</body>
+</html>

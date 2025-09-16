@@ -1,0 +1,125 @@
+<style>
+  body {
+	font-family: 'Arial', sans-serif;
+	padding: 40px;
+	max-width: 500px;
+	margin: auto;
+	background: #fafafa;
+	color: #333;
+  }
+
+  label {
+	font-weight: bold;
+	margin-top: 20px;
+	display: block;
+  }
+
+  select, button {
+	width: 100%;
+	padding: 10px;
+	margin-top: 5px;
+	border-radius: 5px;
+	border: 1px solid #ccc;
+  }
+
+  button {
+	background-color: #28a745;
+	color: white;
+	font-weight: bold;
+	cursor: pointer;
+  }
+
+  .preview {
+	margin-top: 20px;
+	font-size: 1.2em;
+	font-weight: 500;
+  }
+
+  .image-preview {
+	margin-top: 15px;
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+  }
+</style>
+
+<h2>🥤 Build Your Smoothie</h2>
+
+<label for="flavor">Flavor</label>
+<select id="flavor">
+  <option value="chocolate">Chocolate</option>
+  <option value="banana">Banana</option>
+  <option value="strawberry">Strawberry</option>
+  <option value="mango">Mango</option>
+</select>
+
+<label for="milk">Milk Type</label>
+<select id="milk">
+  <option value="skimmed">Skimmed Milk</option>
+  <option value="almond">Almond Milk</option>
+  <option value="oat">Oat Milk</option>
+  <option value="coconut">Coconut Milk</option>
+</select>
+
+<label for="size">Size</label>
+<select id="size">
+  <option value="small">Small</option>
+  <option value="medium">Medium</option>
+  <option value="large">Large</option>
+</select>
+
+<button onclick="makeSmoothie()">✅ Confirm Order</button>
+<button onclick="surpriseMe()">🎲 Surprise Me!</button>
+
+<div class="preview" id="previewText"></div>
+<img id="smoothieImage" class="image-preview" src="" alt="" />
+
+<script>
+const calorieData = {
+  chocolate: 220,
+  banana: 180,
+  strawberry: 150,
+  mango: 170
+};
+
+const priceBySize = {
+  small: 3,
+  medium: 4.5,
+  large: 6
+};
+
+const imageLinks = {
+  chocolate: 'https://example.com/chocolate.jpg',
+  banana: 'https://example.com/banana.jpg',
+  strawberry: 'https://example.com/strawberry.jpg',
+  mango: 'https://example.com/mango.jpg'
+};
+
+function makeSmoothie() {
+  const flavor = document.getElementById("flavor").value;
+  const milk = document.getElementById("milk").value;
+  const size = document.getElementById("size").value;
+
+  const calories = calorieData[flavor];
+  const price = priceBySize[size];
+
+  document.getElementById("previewText").innerText =
+	`✅ You ordered a ${size} ${flavor} smoothie with ${milk}.
+	💪 Approx. ${calories} calories • 💵 $${price}`;
+
+  document.getElementById("smoothieImage").src = imageLinks[flavor];
+  document.getElementById("smoothieImage").alt = `${flavor} smoothie`;
+}
+
+function surpriseMe() {
+  const flavors = ["chocolate", "banana", "strawberry", "mango"];
+  const milks = ["skimmed", "almond", "oat", "coconut"];
+  const sizes = ["small", "medium", "large"];
+
+  document.getElementById("flavor").value = flavors[Math.floor(Math.random() * flavors.length)];
+  document.getElementById("milk").value = milks[Math.floor(Math.random() * milks.length)];
+  document.getElementById("size").value = sizes[Math.floor(Math.random() * sizes.length)];
+
+  makeSmoothie();
+}
+</script>

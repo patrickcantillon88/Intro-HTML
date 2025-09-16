@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎓 DOM School Tour</title>
+  <style>
+	body {
+	  font-family: Arial, sans-serif;
+	  padding: 20px;
+	  background: #f2f7ff;
+	}
+	h1 {
+	  color: #2c3e50;
+	}
+	section {
+	  margin-bottom: 20px;
+	  padding: 15px;
+	  border-left: 5px solid #3498db;
+	  background: #ffffff;
+	}
+	.label {
+	  font-weight: bold;
+	  font-size: 1.2em;
+	  margin-bottom: 5px;
+	}
+	.box {
+	  margin-top: 10px;
+	  padding: 10px;
+	  background-color: #e3f1fd;
+	  border: 1px solid #bbb;
+	  font-family: monospace;
+	}
+	.note {
+	  font-style: italic;
+	  color: #555;
+	}
+  </style>
+</head>
+<body>
+  <h1>📚 Welcome to the DOM School</h1>
+
+  <section>
+	<div class="label">window 🏫</div>
+	<p>This is the top-level object — the school building that holds everything!</p>
+	<div class="box">window.innerWidth = <span id="windowWidth"></span> pixels</div>
+  </section>
+
+  <section>
+	<div class="label">document 📋</div>
+	<p>This page is your classroom noticeboard!</p>
+	<div class="box">document.title = <span id="docTitle"></span></div>
+  </section>
+
+  <section>
+	<div class="label">history 🕓</div>
+	<p>Think of this as your lesson log.</p>
+	<div class="box">history.length = <span id="historyLength"></span></div>
+  </section>
+
+  <section>
+	<div class="label">location 🗺️</div>
+	<p>This is your room address on the school map.</p>
+	<div class="box">location.href = <span id="locationHref"></span></div>
+  </section>
+
+  <section>
+	<div class="label">navigator 🧑‍🎓</div>
+	<p>Your student ID card — tells us about your device.</p>
+	<div class="box">navigator.userAgent = <span id="navAgent"></span></div>
+  </section>
+
+  <section>
+	<div class="label">screen 🖥️</div>
+	<p>The size of your whiteboard!</p>
+	<div class="box">screen.width = <span id="screenWidth"></span> pixels</div>
+  </section>
+
+  <section>
+	<div class="label">alert() & prompt() 🗣️</div>
+	<p>These are teacher announcements or question slips.</p>
+	<button onclick="showAlert()">📢 Trigger alert</button>
+	<button onclick="askPrompt()">❓ Trigger prompt</button>
+	<div class="note">Note: These appear as pop-ups, not in this page. But here's the response:</div>
+	<div class="box" id="promptResponse">Awaiting input...</div>
+  </section>
+
+  <script>
+	document.getElementById('windowWidth').textContent = window.innerWidth;
+	document.getElementById('docTitle').textContent = document.title;
+	document.getElementById('historyLength').textContent = history.length;
+	document.getElementById('locationHref').textContent = location.href;
+	document.getElementById('navAgent').textContent = navigator.userAgent;
+	document.getElementById('screenWidth').textContent = screen.width;
+
+	function showAlert() {
+	  alert("🗣️ This is a teacher's announcement!");
+	}
+
+	function askPrompt() {
+	  const response = prompt("🗣️ What’s your favorite school subject?");
+	  document.getElementById('promptResponse').textContent = response ? `You said: ${response}` : 'No response entered.';
+	}
+  </script>
+</body>
+</html>

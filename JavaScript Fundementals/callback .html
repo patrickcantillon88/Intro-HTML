@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Callback on Click</title>
+</head>
+<body>
+  <button id="greetBtn">Greet Me</button>
+
+  <script>
+	// Callback function
+	function sayHello() {
+	  alert("Hello, Patrick!");
+	}
+
+	// Attaching the callback to the button click
+	const button = document.getElementById("greetBtn");
+	button.addEventListener("click", sayHello);
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Shop Receipt</title>
+  <style>
+	body {
+	  font-family: sans-serif;
+	  padding: 2rem;
+	}
+	h1 {
+	  margin-bottom: 0.5rem;
+	}
+	.receipt {
+	  border: 1px solid #ccc;
+	  padding: 1rem;
+	  margin-top: 1rem;
+	  width: 400px;
+	}
+	.receipt p {
+	  margin: 0.3rem 0;
+	}
+	.total {
+	  font-weight: bold;
+	  margin-top: 1rem;
+	  font-size: 1.2rem;
+	  color: #2c3e50;
+	}
+  </style>
+</head>
+<body>
+  <h1>🧾 School Shop Receipt</h1>
+  <p>Student purchase summary for the day:</p>
+
+  <div class="receipt" id="receiptContainer"></div>
+
+  <script>
+	// 🎓 Exercise 2: Generate Order Receipt from School Shop Purchase
+
+	// Step 1: Define sample order items
+	const orders = [
+	  { item: "Notebook", quantity: 3, price: 1.5 },
+	  { item: "Eraser", quantity: 2, price: 0.75 },
+	  { item: "Highlighter", quantity: 4, price: 1.25 }
+	];
+
+	// Step 2: Function to generate formatted receipt
+	function generateReceipt(orderList) {
+	  let total = 0;
+	  let output = "";
+
+	  for (let i = 0; i < orderList.length; i++) {
+		const { item, quantity, price } = orderList[i];
+		const lineTotal = quantity * price;
+		total += lineTotal;
+
+		// Step 3: Add item line to receipt
+		output += `<p>${item} — ${quantity} × $${price.toFixed(2)} = $${lineTotal.toFixed(2)}</p>`;
+	  }
+
+	  // Step 4: Add grand total to receipt
+	  output += `<p class="total">Grand Total: $${total.toFixed(2)}</p>`;
+
+	  // Step 5: Output the receipt to the page
+	  document.getElementById("receiptContainer").innerHTML = output;
+	}
+
+	generateReceipt(orders);
+  </script>
+</body>
+</html>

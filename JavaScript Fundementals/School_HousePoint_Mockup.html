@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🏆 House Points Tracker</title>
+  <style>
+	body {
+	  font-family: sans-serif;
+	  padding: 2rem;
+	}
+	.points {
+	  background: #f9f9f9;
+	  padding: 1rem;
+	  border-radius: 6px;
+	}
+	.house {
+	  margin-bottom: 1rem;
+	}
+	.controls {
+	  margin-top: 0.5rem;
+	}
+	.controls input[type="number"] {
+	  width: 60px;
+	  margin-right: 8px;
+	}
+	.leaderboard {
+	  margin-top: 2rem;
+	  padding: 1rem;
+	  background: #e6f7ff;
+	  border-radius: 6px;
+	}
+  </style>
+</head>
+<body>
+  <h1>🏫 House Points Tracker</h1>
+  <p>Track and manage points for each school house. Add or remove points and see who's leading.</p>
+
+  <div class="points" id="housePoints"></div>
+  <div class="leaderboard" id="leaderboard"></div>
+
+  <script>
+	// 🏫 House Data with initial points
+	const houses = [
+	  { name: "Saigon", points: 12 },
+	  { name: "Hue", points: 3 },
+	  { name: "Dalat", points: 0 },
+	  { name: "Hanoi", points: 7 }
+	];
+
+	// Render the house point interface
+	function showHousePoints() {
+	  const container = document.getElementById("housePoints");
+	  container.innerHTML = "";
+
+	  houses.forEach((house, index) => {
+		const div = document.createElement("div");
+		div.className = "house";
+
+		div.innerHTML = `
+		  <span><strong>${house.name} House</strong> – ${house.points} pts</span>
+		  <div class="controls">
+			<input type="number" min="1" id="add-${index}" placeholder="Add">
+			<button onclick="modifyPoints(${index}, 'add')">➕</button>
+			<input type="number" min="1" id="remove-${index}" placeholder="Remove">
+			<button onclick="modifyPoints(${index}, 'remove')">➖</button>
+		  </div>
+		`;
+
+		container.appendChild(div);
+	  });
+
+	  showLeaderboard();
+	}
+
+	// Modify house points
+	function modifyPoints(index, action) {
+	  const inputId = action === 'add' ? `add-${index}` : `remove-${index}`;
+	  const input = document.getElementById(inputId);
+	  const amount = parseInt(input.value);
+
+	  if (!isNaN(amount) && amount > 0) {
+		if (action === 'add') {
+		  houses[index].points += amount;
+		} else {
+		  houses[index].points = Math.max(0, houses[index].points - amount);
+		}
+		showHousePoints();
+	  }
+	}
+
+	// Show leaderboard in descending order
+	function showLeaderboard() {
+	  const leaderboardDiv = document.getElementById("leaderboard");
+	  const sorted = [...houses].sort((a, b) => b.points - a.points);
+
+	  let html = "<h2>🏅 Leaderboard</h2><ol>";
+	  sorted.forEach(h => {
+		html += `<li><strong>${h.name} House</strong>: ${h.points} pts</li>`;
+	  });
+	  html += "</ol>";
+
+	  leaderboardDiv.innerHTML = html;
+	}
+
+	// Initial load
+	showHousePoints();
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Bookstore Sales</title>
+  <style>
+	body {
+	  font-family: sans-serif;
+	  padding: 2rem;
+	}
+	.total {
+	  margin-top: 20px;
+	  font-size: 1.25rem;
+	  color: #2c3e50;
+	}
+  </style>
+</head>
+<body>
+  <h1>📚 School Bookstore Revenue</h1>
+  <p>This calculates the total amount collected from sold items.</p>
+
+  <div class="total" id="totalSales"></div>
+
+  <script>
+	// 🎓 Exercise 1: Calculate Total Sales Amount (School-Based Analogy)
+	const sales = [
+	  { item: "Notebook", quantity: 10, price: 1.5 },
+	  { item: "Pencil", quantity: 25, price: 0.5 },
+	  { item: "School Badge", quantity: 5, price: 3.0 }
+	];
+
+	function calculateTotalSales(transactions) {
+	  let total = 0;
+	  for (let i = 0; i < transactions.length; i++) {
+		const sale = transactions[i];
+		total += sale.quantity * sale.price;
+	  }
+	  return total;
+	}
+
+	const totalSales = calculateTotalSales(sales);
+	const outputDiv = document.getElementById("totalSales");
+	outputDiv.textContent = "Total revenue collected: $" + totalSales.toFixed(2);
+  </script>
+</body>
+</html>
